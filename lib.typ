@@ -413,6 +413,12 @@
   use-smallcaps: true,
   show-address-icon: false,
   description: none,
+  margin: (
+    left: 15mm,
+    right: 15mm,
+    top: 10mm,
+    bottom: auto,
+  ),
   keywords: (),
   body,
 ) = {
@@ -454,11 +460,10 @@
 
   set page(
     paper: paper-size,
-    margin: (
-      left: 15mm,
-      right: 15mm,
-      top: 10mm,
-      bottom: if show-footer { 20mm } else { 10mm },
+    margin: margin + (
+      bottom: if margin.at("bottom", default: auto) != auto { margin.bottom }
+       else if show-footer { 20mm }
+       else { 10mm },
     ),
     footer: if show-footer [#__resume_footer(
       author,
